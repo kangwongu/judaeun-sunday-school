@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-fredoka: var(--font-fredoka);
+  --font-nunito: var(--font-nunito);
+  --animate-visible: slideUp 0.6s ease forwards;
+  --animate-visible-pop: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-visible-slide-r: slideR 0.5s ease forwards;
+  --color-pk: #FF6B9D;
+  --color-pk2: #FFB3C6;
+  --color-pk3: #FFE0E8;
+  --color-ye: #FFB800;
+  --color-ye2: #FFE07A;
+  --color-ye3: #FFF5CC;
+  --color-bl: #4B79E4;
+  --color-bl2: #8AC8FF;
+  --color-bl3: #D6EEFF;
+  --color-mn: #1A8A6E;
+  --color-mn2: #7FDFC4;
+  --color-mn3: #D4F5EE;
+  --color-pp: #7B4FE0;
+  --color-pp2: #C4A0FF;
+  --color-pp3: #EAD9FF;
+  --color-pe: #E87A2B;
+  --color-pe2: #FFB889;
+  --color-pe3: #FFE5D4;
+  --color-dark: #2D2040;
+  --color-mid: #6B5070;
+  --color-bg: #FFFBF5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-nunito), sans-serif;
+    background: var(--color-bg);
+    color: var(--color-dark);
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Animations ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(45px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideR {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+
+@keyframes sunFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes sunSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+@keyframes fc1 {
+  from { transform: translateX(-250px); }
+  to { transform: translateX(110vw); }
+}
+
+@keyframes fc2 {
+  from { transform: translateX(250px); }
+  to { transform: translateX(-110vw); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.4); }
+}
+
+@keyframes evTwinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.1; }
+}
+
+@keyframes evBoom {
+  0%, 100% { transform: scale(1) rotate(-4deg); }
+  50% { transform: scale(1.12) rotate(4deg); }
+}
+
+@keyframes gradShift {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(12px); }
+}
+
+@keyframes fdFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes cpFall {
+  to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Reusable classes ── */
+.font-title {
+  font-family: 'Fredoka One', cursive;
+}
+
+.rainbow-bar {
+  height: 8px;
+  background: linear-gradient(90deg, #FF6B9D, #FFB347, #FFE07A, #7FDFC4, #8AC8FF, #C4A0FF, #FF6B9D);
+}
+
+.animate-visible {
+  animation: slideUp 0.6s ease forwards;
+}
+
+.animate-visible-pop {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-visible-slide-r {
+  animation: slideR 0.5s ease forwards;
+}
+
+/* Confetti */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  border-radius: 2px;
+  animation: cpFall linear forwards;
 }
