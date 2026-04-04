@@ -11,6 +11,7 @@ import ProgramSection from "@/components/ProgramSection";
 import ActivitySection from "@/components/ActivitySection";
 import InfoSection from "@/components/InfoSection";
 import CtaSection from "@/components/CtaSection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   const { playJingle, playPop } = useSound();
@@ -36,14 +37,14 @@ export default function Home() {
       <ConfettiBox boxRef={boxRef} />
       <FloatingDecos />
       <div className="rainbow-bar" />
-      <EventSection onCtaClick={celebrate} />
       <HeroSection onCtaClick={playPop} />
       <IntroSection onCardClick={playPop} />
       <ProgramSection />
       <ActivitySection onCardClick={playPop} />
       <InfoSection />
+      <EventSection onCtaClick={celebrate} />
       <CtaSection onClick={celebrate} />
-      <div className="rainbow-bar" />
+      <Footer />
     </>
   );
 }

@@ -19,7 +19,7 @@ export default function ProgramSection() {
           이렇게 진행돼요! ⏰
         </h2>
         <p className="text-center text-lg text-mid font-semibold mb-13">
-          매주 일요일 오전 11시, 이런 순서로 만나요
+          매주 주일 예배, 이런 순서로 진행돼요
         </p>
         <div ref={ref} className="max-w-[600px] mx-auto relative">
           <div className="absolute left-[50px] top-0 bottom-0 w-[5px] bg-pp2 rounded-[3px] max-sm:left-[34px]" />

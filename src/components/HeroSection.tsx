@@ -68,7 +68,7 @@ export default function HeroSection({
         className="bg-pk text-white px-7 py-2.5 rounded-full text-[15px] font-extrabold tracking-[2px] mb-[22px] inline-block"
         style={{ animation: "popIn .5s cubic-bezier(.175,.885,.32,1.275) .3s both" }}
       >
-        ✝️ &nbsp;주다은교회 초등부
+        ✝️ &nbsp;JUDA KIDS
       </div>
 
       <h1
@@ -89,7 +89,7 @@ export default function HeroSection({
         className="text-mid font-bold mb-[42px]"
         style={{ fontSize: "clamp(17px, 3vw, 23px)", animation: "slideUp .7s ease .7s both" }}
       >
-        초등부 친구들을 위한 매주 특별한 시간 🎉
+        주다은교회 어린이부 🎉
       </p>
 
       <a

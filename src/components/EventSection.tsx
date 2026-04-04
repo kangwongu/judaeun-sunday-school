@@ -1,10 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-
-function pad(n: number) {
-  return n < 10 ? "0" + n : "" + n;
-}
+import { useEffect, useRef } from "react";
 
 function Stars() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,24 +36,6 @@ export default function EventSection({
 }: {
   onCtaClick?: () => void;
 }) {
-  const [cd, setCd] = useState({ d: "--", h: "--", m: "--", s: "--" });
-
-  useEffect(() => {
-    const target = new Date(2025, 3, 24, 10, 0, 0);
-    const update = () => {
-      const diff = Math.max(0, target.getTime() - Date.now());
-      setCd({
-        d: pad(Math.floor(diff / 86400000)),
-        h: pad(Math.floor((diff % 86400000) / 3600000)),
-        m: pad(Math.floor((diff % 3600000) / 60000)),
-        s: pad(Math.floor((diff % 60000) / 1000)),
-      });
-    };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <section
       className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center text-center px-5 pt-[110px] pb-[90px]"
@@ -85,7 +63,7 @@ export default function EventSection({
       />
 
       <span className="text-[88px] block mb-[18px]" style={{ animation: "evBoom 2s ease-in-out infinite" }}>
-        🎪
+        🎉
       </span>
 
       <div
@@ -96,15 +74,13 @@ export default function EventSection({
           animation: "popIn .5s cubic-bezier(.175,.885,.32,1.275) .2s both",
         }}
       >
-        ✨ 특별 행사 공지 ✨
+        🎉 E.S.T DAY
       </div>
 
       <h1
         className="font-title text-white leading-[1.05] mb-4"
         style={{ fontSize: "clamp(44px, 10vw, 96px)", animation: "slideUp .7s ease .4s both" }}
       >
-        봄맞이
-        <br />
         <span
           className="bg-clip-text"
           style={{
@@ -115,56 +91,32 @@ export default function EventSection({
             animation: "gradShift 4s linear infinite",
           }}
         >
-          대잔치!
+          E.S.T DAY
         </span>
       </h1>
 
       <p
-        className="text-white/80 font-bold mb-10"
+        className="text-white/90 font-bold mb-3"
         style={{ fontSize: "clamp(17px, 3vw, 22px)", animation: "slideUp .7s ease .6s both" }}
       >
-        📅 4월 24일 &nbsp;·&nbsp; 주다은교회 초등부
+        복음을 전하고 건전한 기독교 문화를 경험하는 날
       </p>
-
-      {/* Countdown */}
-      <div
-        className="flex gap-3.5 justify-center flex-wrap mb-11"
-        style={{ animation: "slideUp .7s ease .7s both" }}
+      <p
+        className="text-white/60 font-semibold mb-10"
+        style={{ fontSize: "clamp(15px, 2.5vw, 19px)", animation: "slideUp .7s ease .7s both" }}
       >
-        {[
-          { val: cd.d, label: "DAY" },
-          { val: cd.h, label: "HOUR" },
-          { val: cd.m, label: "MIN" },
-          { val: cd.s, label: "SEC" },
-        ].map((item, i) => (
-          <div key={item.label} className="flex items-center gap-3.5">
-            {i > 0 && (
-              <span className="font-title text-[44px] text-white/30 pb-[22px] max-sm:hidden">
-                :
-              </span>
-            )}
-            <div className="bg-white/10 border-[1.5px] border-white/[.22] rounded-[18px] px-5 py-4 min-w-[82px] text-center">
-              <span className="font-title text-white block leading-none" style={{ fontSize: "clamp(34px, 6vw, 54px)" }}>
-                {item.val}
-              </span>
-              <span className="text-xs text-white/55 font-extrabold tracking-[1px] mt-[5px] block">
-                {item.label}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
+        &apos;먹고, 놀고, 진리를 배우는 (Eat, Sport, Truth)&apos;
+      </p>
 
       {/* Tags */}
       <div
-        className="flex gap-2.5 flex-wrap justify-center mb-[46px]"
+        className="flex gap-2.5 flex-wrap justify-center mb-10"
         style={{ animation: "slideUp .7s ease .8s both" }}
       >
         {[
-          { text: "🏃 신나는 체육 게임", bg: "rgba(255,107,157,.3)" },
-          { text: "🎁 깜짝 선물", bg: "rgba(255,184,0,.3)" },
-          { text: "🤝 새 친구 환영", bg: "rgba(75,121,228,.3)" },
-          { text: "🍭 맛있는 간식", bg: "rgba(127,223,196,.3)" },
+          { text: "🍽️ Eat · 먹고", bg: "rgba(255,184,0,.3)" },
+          { text: "⚽ Sport · 놀고", bg: "rgba(75,121,228,.3)" },
+          { text: "✝️ Truth · 진리를 배우는", bg: "rgba(255,107,157,.3)" },
         ].map((tag) => (
           <span
             key={tag.text}
@@ -176,19 +128,35 @@ export default function EventSection({
         ))}
       </div>
 
-      <a
-        href="#intro"
-        onClick={onCtaClick}
-        className="inline-block no-underline text-white border-none px-[58px] py-[22px] rounded-full font-extrabold cursor-pointer transition-all hover:-translate-y-[5px] hover:shadow-[0_13px_0_rgba(160,80,0,.5)] active:translate-y-[3px] active:shadow-[0_3px_0_rgba(160,80,0,.5)]"
-        style={{
-          background: "linear-gradient(135deg, var(--color-ye), var(--color-pe))",
-          fontSize: "clamp(19px, 3vw, 24px)",
-          boxShadow: "0 8px 0 rgba(160,80,0,.5)",
-          animation: "popIn .5s cubic-bezier(.175,.885,.32,1.275) 1s both",
-        }}
+      {/* 일정 */}
+      <p
+        className="text-white/80 font-bold mb-8"
+        style={{ fontSize: "clamp(16px, 2.8vw, 20px)", animation: "slideUp .7s ease .9s both" }}
       >
-        지금 바로 구경해봐! 🎉
-      </a>
+        📅 매월 마지막 주 금요일 오후 1시부터~
+      </p>
+
+      {/* 장소 + 구글맵 */}
+      <div
+        className="w-full max-w-[500px] mx-auto"
+        style={{ animation: "slideUp .7s ease 1s both" }}
+      >
+        <p className="text-white/80 font-bold mb-4" style={{ fontSize: "clamp(16px, 2.8vw, 20px)" }}>
+          📍 주다은교회에서
+        </p>
+        <div className="rounded-[18px] overflow-hidden border-2 border-white/20">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50829.67149408002!2d126.9124584591321!3d37.22742956866942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b41f2aa715411%3A0xc2324d7a3f121ec4!2z7JmA7Jqw66as7KCc7J286rWQ7ZqM!5e0!3m2!1sko!2skr!4v1775285720349!5m2!1sko!2skr"
+            width="100%"
+            height="300"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="주다은교회 위치"
+          />
+        </div>
+      </div>
 
       <div
         className="absolute bottom-[26px] left-1/2 text-[28px] text-white/40"

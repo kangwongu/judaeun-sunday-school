@@ -3,10 +3,10 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const infos = [
-  { emoji: "📅", label: "매주", value: "일요일마다" },
-  { emoji: "⏰", label: "시간", value: "오전 11:00" },
-  { emoji: "🏠", label: "장소", value: "교육관 3층" },
-  { emoji: "👤", label: "대상", value: "초등 1~6학년" },
+  { emoji: "⛪", label: "주일 예배", value: "주일 오전 11시" },
+  { emoji: "🌟", label: "오후 활동", value: "주일 오후 1시 30분" },
+  { emoji: "🎉", label: "E.S.T DAY", value: "매월 마지막 주 금요일 오후 1시" },
+  { emoji: "🏠", label: "장소", value: "교육관 1층" },
 ];
 
 export default function InfoSection() {
