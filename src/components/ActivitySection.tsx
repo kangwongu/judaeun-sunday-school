@@ -5,8 +5,8 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 const activities = [
   { emoji: "🎮", title: "말씀 게임", desc: "퀴즈와 게임으로 배워요", bg: "bg-ye3" },
   { emoji: "🖌️", title: "창작 활동", desc: "그림·만들기·공예", bg: "bg-bl3" },
-  { emoji: "🏕️", title: "특별 캠프", desc: "여름·겨울 수련회", bg: "bg-pp3" },
-  { emoji: "🎵", title: "찬양대", desc: "노래로 함께 섬겨요", bg: "bg-pk3" },
+  { emoji: "🏕️", title: "특별 캠프", desc: "여름 수련회", bg: "bg-pp3" },
+  { emoji: "🎵", title: "찬양", desc: "노래로 함께 섬겨요", bg: "bg-pk3" },
 ];
 
 export default function ActivitySection({ onCardClick }: { onCardClick?: () => void }) {
@@ -19,7 +19,7 @@ export default function ActivitySection({ onCardClick }: { onCardClick?: () => v
           이런 것도 해요! 🎉
         </h2>
         <p className="text-center text-lg text-mid font-semibold mb-13">
-          주일학교에서만 할 수 있는 특별한 활동들!
+          주일학교에서 할 수 있는 활동들!
         </p>
         <div ref={ref} className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-[18px]">
           {activities.map((a, i) => (
