@@ -14,7 +14,7 @@ export default function CtaSection({ onClick }: { onClick?: () => void }) {
         함께 해요! 🙌
       </h2>
       <p className="text-white/70 text-[19px] font-semibold mb-11 relative">
-        처음 오는 친구도 괜찮아요, 우리가 반겨줄게요!
+        새로운 친구들을 환영해요!
       </p>
       <button
         onClick={onClick}

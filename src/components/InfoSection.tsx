@@ -5,7 +5,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 const infos = [
   { emoji: "⛪", label: "주일 예배", value: "주일 오전 11시" },
   { emoji: "🌟", label: "오후 활동", value: "주일 오후 1시 30분" },
-  { emoji: "🎉", label: "E.S.T DAY", value: "매월 마지막 주 금요일 오후 1시" },
+  { emoji: "🎉", label: "E.S.T DAY", value: "매월 마지막 주" },
   { emoji: "🏠", label: "장소", value: "교육관 1층" },
 ];
 

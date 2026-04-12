@@ -3,11 +3,10 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const activities = [
-  { emoji: "🎭", title: "성경 연극", desc: "말씀을 직접 연기해요", bg: "bg-pk3" },
   { emoji: "🎮", title: "말씀 게임", desc: "퀴즈와 게임으로 배워요", bg: "bg-ye3" },
   { emoji: "🖌️", title: "창작 활동", desc: "그림·만들기·공예", bg: "bg-bl3" },
   { emoji: "🏕️", title: "특별 캠프", desc: "여름·겨울 수련회", bg: "bg-pp3" },
-  { emoji: "🎵", title: "찬양대", desc: "노래로 함께 섬겨요", bg: "bg-mn3" },
+  { emoji: "🎵", title: "찬양대", desc: "노래로 함께 섬겨요", bg: "bg-pk3" },
 ];
 
 export default function ActivitySection({ onCardClick }: { onCardClick?: () => void }) {

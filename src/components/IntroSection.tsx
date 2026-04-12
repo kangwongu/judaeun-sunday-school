@@ -16,10 +16,11 @@ export default function IntroSection({ onCardClick }: { onCardClick?: () => void
     <div className="py-[88px] px-6 bg-white" id="intro">
       <div className="max-w-[980px] mx-auto">
         <h2 className="font-title text-pk text-center mb-3" style={{ fontSize: "clamp(32px, 6vw, 56px)" }}>
-          JUDA KIDS가 뭐예요? 🤔
+          JUDA KIDS 란? 🤔
         </h2>
         <p className="text-center text-lg text-mid font-semibold mb-13">
-          &apos;주님이 다스리는 은혜로운 교회&apos;로 유치부, 유초등부로 구성되어 있습니다
+          &apos;주님이 다스리는 은혜로운 교회&apos;로<br />
+          유치부, 유초등부로 구성되어 있습니다.
         </p>
         <div ref={ref} className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[22px]">
           {cards.map((card, i) => (

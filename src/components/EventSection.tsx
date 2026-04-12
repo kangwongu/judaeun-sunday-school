@@ -99,7 +99,7 @@ export default function EventSection({
         className="text-white/90 font-bold mb-3"
         style={{ fontSize: "clamp(17px, 3vw, 22px)", animation: "slideUp .7s ease .6s both" }}
       >
-        복음을 전하고 건전한 기독교 문화를 경험하는 날
+        다양한 활동으로 기쁜 복음을 경험하는 날
       </p>
       <p
         className="text-white/60 font-semibold mb-10"
@@ -133,7 +133,7 @@ export default function EventSection({
         className="text-white/80 font-bold mb-8"
         style={{ fontSize: "clamp(16px, 2.8vw, 20px)", animation: "slideUp .7s ease .9s both" }}
       >
-        📅 매월 마지막 주 금요일 오후 1시부터~
+        📅 매월 마지막 주
       </p>
 
       {/* 장소 + 구글맵 */}
